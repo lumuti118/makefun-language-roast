@@ -9,10 +9,16 @@ import os
 ENTRY_LINE = """Go promised simplicity, then made me write if err is not nil 400 times in one file — the error handling needs its own error handling."""
 
 # Gate for this bounty: the entry line must be 1-160 characters.
-# This line is 133 characters, so it fits with room to spare.
+MAX_LINE_LENGTH = 160
 
 
 def main() -> None:
+    # Fail loudly instead of silently writing an over-long entry.
+    if not 1 <= len(ENTRY_LINE) <= MAX_LINE_LENGTH:
+        raise ValueError(
+            f"entry line must be 1-{MAX_LINE_LENGTH} characters, "
+            f"got {len(ENTRY_LINE)}"
+        )
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
